@@ -100,24 +100,12 @@ button {
 }
 
 .logo {
-  font: 700 1.55rem "Playfair Display", serif;
+  font: italic 700 1.55rem "Playfair Display", serif;
   white-space: nowrap;
 }
 
-.navbar-nav {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.navbar-nav a {
-  color: var(--text);
-  font-size: .92rem;
-  transition: .2s;
-}
-
-.navbar-nav a:hover {
-  color: var(--gold);
+.logo span {
+  color: #d7a16b;
 }
 
 .navbar-extra {
@@ -131,6 +119,10 @@ button {
   background: transparent;
   color: var(--text);
   padding: 5px;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .navbar-extra button:hover {
@@ -138,8 +130,9 @@ button {
 }
 
 .navbar-extra svg {
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
+  stroke-width: 2;
 }
 
 #cart-count {
@@ -157,11 +150,59 @@ button {
   place-items: center;
 }
 
+/* MENU HAMBURGER */
+#hamburger-menu {
+  display: flex;
+}
+
+.navbar-nav {
+  position: absolute;
+  top: calc(100% + 1px);
+  right: 7%;
+  width: 230px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: .25s;
+}
+
+.navbar-nav.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.navbar-nav a {
+  display: block;
+  padding: 13px 14px;
+  color: var(--text);
+  font-size: .92rem;
+  border-radius: 4px;
+  transition: .2s;
+}
+
+.navbar-nav a:hover {
+  color: var(--gold);
+  background: var(--surface-light);
+}
+
+/* SEARCH */
 .search-box {
   display: none;
   position: absolute;
   right: 7%;
-  top: 76px;
+  top: calc(100% + 8px);
   width: 320px;
   padding: 12px;
   background: var(--surface);
@@ -463,6 +504,7 @@ footer p {
   font-size: 2rem;
   background: transparent;
   color: #30251c;
+  border: 0;
 }
 
 .empty-cart {
@@ -515,6 +557,7 @@ footer p {
   border-radius: 3px;
   background: #e8ded2;
   color: #30251c;
+  border: 0;
 }
 
 .quantity-controls .remove {
@@ -641,20 +684,11 @@ footer p {
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .navbar {
-    padding: 0 4%;
-    gap: 15px;
+    padding: 0 5%;
   }
 
   .navbar-nav {
-    gap: 15px;
-  }
-
-  .navbar-nav a {
-    font-size: .82rem;
-  }
-
-  .logo {
-    font-size: 1.3rem;
+    right: 5%;
   }
 
   .menu-grid {
@@ -663,39 +697,47 @@ footer p {
 }
 
 @media (max-width: 650px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
   .navbar {
     min-height: 70px;
-    flex-wrap: wrap;
-    padding: 12px 5%;
-    row-gap: 12px;
-  }
-
-  .navbar-nav {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 16px;
-    padding-bottom: 5px;
-  }
-
-  .navbar-nav a {
-    font-size: .78rem;
+    padding: 0 5%;
+    gap: 12px;
   }
 
   .logo {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
+  }
+
+  .navbar-extra {
+    gap: 13px;
+  }
+
+  .navbar-extra svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .navbar-nav {
+    right: 5%;
+    width: 210px;
   }
 
   .search-box {
-    top: 105px;
     right: 5%;
     width: 90%;
   }
 
   .hero {
     min-height: 680px;
-    padding: 150px 7% 50px;
+    padding: 120px 7% 50px;
     background-position: 60% center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.3rem, 10vw, 3.5rem);
   }
 
   .section {
@@ -726,4 +768,33 @@ footer p {
   .variant-modal {
     padding: 25px 20px;
   }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    font-size: 1rem;
+  }
+
+  .navbar-extra {
+    gap: 9px;
+  }
+
+  .navbar-extra svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+.map {
+    width: 100%;
+    height: 350px;
+    margin-top: 25px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.map iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
 }
