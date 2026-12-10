@@ -83,7 +83,6 @@ function renderProducts() {
   });
 }
 
-// BUKA MODAL VARIAN
 function openVariant(id) {
   selectedProduct = products.find(product => product.id === id);
   selectedFlavor = selectedProduct.flavors[0];
@@ -151,7 +150,6 @@ document.querySelectorAll("[data-temperature]").forEach(button => {
   });
 });
 
-// PILIH GULA
 document.querySelectorAll("[data-sugar]").forEach(button => {
   button.addEventListener("click", () => {
     selectedSugar = button.dataset.sugar;
@@ -164,7 +162,6 @@ document.querySelectorAll("[data-sugar]").forEach(button => {
   });
 });
 
-// TUTUP MODAL
 document.getElementById("close-modal").addEventListener("click", () => {
   modal.classList.remove("active");
 });
@@ -175,7 +172,6 @@ modal.addEventListener("click", event => {
   }
 });
 
-// TAMBAH KE PESANAN
 document.getElementById("add-order").addEventListener("click", () => {
   if (!selectedProduct) return;
 
@@ -209,7 +205,6 @@ document.getElementById("add-order").addEventListener("click", () => {
   openCart();
 });
 
-// HITUNG TOTAL
 function getTotal() {
   return cart.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -217,7 +212,6 @@ function getTotal() {
   );
 }
 
-// UPDATE KERANJANG
 function updateCart() {
   const container = document.getElementById("cart-items");
 
@@ -256,7 +250,6 @@ function updateCart() {
     cart.length === 0 ? "none" : "grid";
 }
 
-// KONTROL JUMLAH KERANJANG
 document.getElementById("cart-items").addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");
   if (!button) return;
@@ -283,7 +276,6 @@ document.getElementById("cart-items").addEventListener("click", event => {
   updateCart();
 });
 
-// BUKA KERANJANG
 function openCart() {
   cartPanel.classList.add("active");
   overlay.classList.add("active");
@@ -298,7 +290,6 @@ document.getElementById("cart-button").addEventListener("click", openCart);
 document.getElementById("close-cart").addEventListener("click", closeCart);
 overlay.addEventListener("click", closeCart);
 
-// PENCARIAN
 const searchButton = document.getElementById("search-button");
 const searchBox = document.getElementById("search-box");
 const searchInput = document.getElementById("search-input");
@@ -325,7 +316,6 @@ searchInput.addEventListener("input", () => {
   });
 });
 
-// CHECKOUT DEMO
 document.getElementById("checkout-form").addEventListener("submit", event => {
   event.preventDefault();
 
@@ -360,7 +350,6 @@ document.getElementById("checkout-form").addEventListener("submit", event => {
   closeCart();
 });
 
-// FORM KONTAK DEMO
 document.getElementById("contact-form").addEventListener("submit", event => {
   event.preventDefault();
 
@@ -370,7 +359,6 @@ document.getElementById("contact-form").addEventListener("submit", event => {
   event.target.reset();
 });
 
-// TOMBOL ESCAPE
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
     modal.classList.remove("active");
@@ -379,7 +367,6 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// JALANKAN
 renderProducts();
 updateCart();
 
@@ -387,7 +374,6 @@ if (typeof feather !== "undefined") {
   feather.replace();
 }
 
-// Hamburger Menu
 const hamburger = document.querySelector("#hamburger-menu");
 const navbarNav = document.querySelector(".navbar-nav");
 
