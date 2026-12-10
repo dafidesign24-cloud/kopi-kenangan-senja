@@ -386,3 +386,18 @@ updateCart();
 if (typeof feather !== "undefined") {
   feather.replace();
 }
+
+// Hamburger Menu
+const hamburger = document.querySelector("#hamburger-menu");
+const navbarNav = document.querySelector(".navbar-nav");
+
+if (hamburger && navbarNav) {
+    hamburger.addEventListener("click", function (e) {
+        e.preventDefault();
+
+        navbarNav.classList.toggle("active");
+
+        const isOpen = navbarNav.classList.contains("active");
+        hamburger.setAttribute("aria-expanded", isOpen);
+    });
+}
